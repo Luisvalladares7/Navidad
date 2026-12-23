@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Nuestros recuerdos</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--tinta:#6b3a55;--rosa:#ffc2d9;--rosa-fuerte:#b83b6c;--blush:#fff0f6;--lila:#eee3fb;--menta:#e2f5ee;--durazno:#ffe8dc}
+*{box-sizing:border-box}
+html{background:var(--blush)}
+body{margin:0;color:var(--tinta);font:500 1.25rem/1.6 'Cormorant Garamond',Georgia,serif;text-align:center;
+background:radial-gradient(circle at 10% 5%,#ffd3e4 0,transparent 30rem),radial-gradient(circle at 95% 35%,var(--lila) 0,transparent 32rem),radial-gradient(circle at 15% 85%,var(--durazno) 0,transparent 30rem),var(--blush)}
+h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:500;line-height:1.25;margin:0 0 .6rem;color:var(--rosa-fuerte)}
+h1{font-size:clamp(2.6rem,10vw,4.8rem)}h2{font-size:2.1rem}
+h1::after,h2::after{content:"♡";display:block;font:1.4rem/1.4 serif;color:#e8729f}
+section,header{max-width:900px;margin:auto;padding:3.5rem 1.2rem}
+header{min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+button{font:700 1.15rem 'Cormorant Garamond',Georgia,serif;cursor:pointer;border:1px solid var(--rosa);border-radius:2rem;padding:.8rem 1.8rem;background:var(--rosa);color:var(--tinta);box-shadow:0 6px 18px #e8729f40;transition:transform .2s,background .2s}
+button:hover:enabled{transform:translateY(-2px);background:#ffd6e6}
+button:focus-visible{outline:3px solid var(--rosa-fuerte);outline-offset:3px}
+.album{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2.8rem 1.8rem;margin-top:2rem}
+figure{margin:0;position:relative;background:#fff;padding:.8rem .8rem 1rem;border-radius:14px;box-shadow:0 12px 30px #d9628f30;transform:rotate(-1.5deg)}
+figure:nth-child(even){transform:rotate(1.5deg)}
+figure::before{content:"";position:absolute;top:-12px;left:34%;width:32%;height:26px;background:#ffb3cfaa;border-radius:4px;z-index:1}
+.foto{aspect-ratio:1;display:grid;place-items:center;background:var(--rosa);border-radius:8px;overflow:hidden;padding:1rem}
+figure:nth-child(4n+2) .foto{background:var(--lila)}
+figure:nth-child(4n+3) .foto{background:var(--menta)}
+figure:nth-child(4n) .foto{background:var(--durazno)}
+.foto:has(img),.foto:has(video){padding:0}
+.foto img,.foto video{width:100%;height:100%;object-fit:cover}
+figcaption{font:italic 500 1.35rem/1.3 'Cormorant Garamond',Georgia,serif;margin-top:.7rem}
+#juego{max-width:560px;background:#ffffffc7;border:2px solid var(--rosa);border-radius:2rem;margin:2rem auto 6rem;box-shadow:0 14px 40px #d9628f26;width:calc(100% - 2rem)}
+#pregunta{font-size:1.2rem;font-weight:700}
+#opciones{display:grid;gap:.8rem;margin:1.5rem 0}
+#opciones button{background:#fff}
+#opciones button.mal{opacity:.45}
+#opciones button.bien{background:var(--rosa);border-color:var(--rosa-fuerte)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+
+/* Navidad */
+h1::after,h2::after{content:"❄";color:#c5486f}
+header{min-height:100vh;min-height:100svh;padding-top:2rem;padding-bottom:2rem}
+#arbol{background:none;border:0;box-shadow:none;padding:0;width:min(90vw,340px);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#arbol:hover:enabled{background:none;transform:none}
+#arbol:active svg{transform:scale(.98)}
+#arbol svg{width:100%;display:block;overflow:visible;transition:filter 1s,transform .15s}
+.luz{fill:#3d6b58;transition:fill .3s,filter .3s}
+.luz.on{fill:var(--c);filter:drop-shadow(0 0 7px var(--c));animation:titila 1.6s ease-in-out infinite alternate}
+#estrella{fill:#fff;stroke:#d9a93f;stroke-width:3;transition:fill .5s,filter .5s}
+#estrella.on{fill:#ffd45e;filter:drop-shadow(0 0 16px #ffc93c)}
+#arbol svg.brilla{filter:drop-shadow(0 0 30px #ffcf6b) brightness(1.12)}
+@keyframes titila{to{opacity:.65}}
+.nieve{position:fixed;top:-5vh;color:#fff;text-shadow:0 0 4px #e58caf;pointer-events:none;animation:cae linear infinite;z-index:3}
+@keyframes cae{to{transform:translate(30px,112vh) rotate(360deg)}}
+#carta{max-width:660px;width:calc(100% - 2rem);margin:2rem auto;background:#fffdfb;border:2px solid var(--rosa);outline:1px solid #e3b96a;outline-offset:-10px;border-radius:12px;box-shadow:0 14px 40px #d9628f26;padding:3rem 2rem;text-align:left}
+#carta h2{text-align:center}
+#carta .firma{text-align:right;font-style:italic}
+@media(prefers-reduced-motion:reduce){.nieve{display:none}.luz.on{animation:none}}
+
+/* Fotos de regalo */
+figure{padding:0;background:none;box-shadow:none;perspective:1000px}
+figure::before{display:none}
+.regalo,.regalo:hover:enabled{display:block;width:100%;padding:0;border:0;border-radius:14px;background:none;box-shadow:none;transform:none;position:relative}
+.giro{display:grid;transform-style:preserve-3d;transition:transform .7s}
+.cara{grid-area:1/1;display:flex;flex-direction:column;background:#fff;padding:.8rem .8rem 1rem;border-radius:14px;box-shadow:0 12px 30px #d9628f30;backface-visibility:hidden;-webkit-backface-visibility:hidden;min-width:0}
+.cara .foto{display:grid;width:100%}
+figcaption,.pie{display:block;font:italic 500 1.35rem/1.3 'Cormorant Garamond',Georgia,serif;margin-top:.7rem}
+.dorso{transform:rotateY(180deg);justify-content:center;align-items:center;padding:1.5rem;border:2px solid var(--rosa);font:italic 500 1.35rem/1.5 'Cormorant Garamond',Georgia,serif;overflow:auto}
+.volteada .giro{transform:rotateY(180deg)}
+.envoltura{position:absolute;inset:0;z-index:2;display:grid;place-items:center;border-radius:14px;background:linear-gradient(90deg,transparent 43%,#c5486f 43% 57%,transparent 57%),linear-gradient(transparent 43%,#c5486f 43% 57%,transparent 57%),radial-gradient(#fff 2px,transparent 3px) 0 0/28px 28px,#ffb3cf;box-shadow:0 12px 30px #d9628f40;transition:transform .7s,opacity .7s}
+.envoltura::before{content:"🎀";font-size:4rem}
+.envoltura::after{content:"Tócame";position:absolute;bottom:10%;background:#fff;border-radius:2rem;padding:.1rem 1rem}
+.abierta .envoltura{transform:scale(1.25) rotate(10deg);opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.giro,.envoltura{transition:none}}
+
+/* Envoltura de regalo */
+:root{--tinta:#5a2a40;--rosa-fuerte:#9c2f5c}
+html{background:#f6e3e2}
+body{padding-bottom:110px;background:radial-gradient(#b8924a55 1.5px,transparent 2.5px) 0 0/34px 34px,linear-gradient(160deg,#fbf1e8,#f3d5da 40%,#f7e6d3 70%,#efd0da)}
+body::before{content:"";position:fixed;inset:8px;border:2px solid #b8924a;outline:1px solid #b8924a88;outline-offset:-7px;border-radius:6px;pointer-events:none;z-index:4}
+header::before{content:"🎀";font-size:3rem;line-height:1}
+#carta,#juego{border:1px solid #b8924a;background:#fffaf5ee;box-shadow:0 18px 45px #7a3a4a22}
+#spotify{position:fixed;left:50%;bottom:14px;width:min(92vw,420px);height:80px;transform:translate(-50%,150%);transition:transform .6s;z-index:5}
+#spotify.visible{transform:translate(-50%,0)}
+
+/* Celular y animaciones al deslizar */
+html{-webkit-text-size-adjust:100%;overflow-x:hidden}
+main{overflow-x:clip}
+body{overflow-x:hidden;overflow-wrap:break-word;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-height:48px}
+#arbol{width:min(82vw,340px,44svh)}
+header{padding-top:1.5rem;padding-bottom:1.5rem}
+header p{margin:.4rem 0}
+header h1::after{margin:0}
+#spotify{bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+@media(max-width:600px){
+  section,header{padding-left:1.5rem;padding-right:1.5rem}
+  .album{grid-template-columns:minmax(0,320px);justify-content:center}
+  #carta,#juego{width:calc(100% - 2rem);padding:2.2rem 1.3rem}
+  body::before{inset:5px}
+}
+.revelar{opacity:0;translate:0 45px;scale:.95;transition:opacity .8s,translate .8s,scale .8s}
+.revelar.visto{opacity:1;translate:0 0;scale:1}
+figure.revelar:nth-child(odd){translate:-40px 30px}
+figure.revelar:nth-child(even){translate:40px 30px}
+figure.revelar.visto{translate:0 0}
+@media(prefers-reduced-motion:reduce){.revelar{opacity:1;translate:none;scale:1;transition:none}figure.revelar:nth-child(n){translate:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="titulo"></h1>
+  <p id="mensaje"></p>
+  <button id="arbol" aria-label="Encender una luz del árbol">
+    <svg viewBox="0 0 300 370" aria-hidden="true">
+      <rect x="132" y="310" width="36" height="45" rx="4" fill="#9a6a55"/>
+      <path d="M150 140 L280 315 Q150 340 20 315Z" fill="#4f8069"/>
+      <path d="M150 90 L252 235 Q150 258 48 235Z" fill="#5c9078"/>
+      <path d="M150 45 L222 155 Q150 175 78 155Z" fill="#6aa088"/>
+      <g id="luces"></g>
+      <path id="estrella" d="M150 12 L159 36 L185 38 L165 54 L172 80 L150 65 L128 80 L135 54 L115 38 L141 36Z"/>
+    </svg>
+  </button>
+  <p id="guia" role="status">Toca el árbol para encenderlo</p>
+</header>
+
+<main id="contenido" hidden>
+  <section>
+    <h2>Nuestros momentos</h2>
+    <div class="album" id="album"></div>
+  </section>
+  <section id="carta">
+    <h2>Para ti</h2>
+    <div id="texto"></div>
+  </section>
+  <section id="juego">
+    <h2>¿Cuánto recuerdas de nosotros?</h2>
+    <p id="pregunta"></p>
+    <div id="opciones"></div>
+    <p id="respuesta" role="status"></p>
+    <button id="siguiente" hidden>Siguiente pregunta</button>
+  </section>
+</main>
+
+<div id="spotify"><div id="reproductor"></div></div>
+<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+
+<script>
+/* ========== EDITA SOLO ESTA PARTE ========== */
+const TITULO = "Feliz Navidad, mi amor";
+const MENSAJE = "Enciende nuestro árbol para descubrir tu regalo.";
+/* La carta: cada línea entre comillas es un párrafo */
+const CARTA = [
+  "Mi vida:",
+  "En esta Navidad quise regalarte algo que no cabe en una caja: un pedacito de todo lo que siento por ti.",
+  "Te amo en los días extraordinarios y también en los más sencillos, cuando basta con tenerte cerca para que todo se sienta como hogar.",
+  "Admiro tu manera de ser, la fuerza con la que sigues adelante, la ternura con la que cuidas y la luz que dejas en cada lugar al que llegas. A tu lado quiero ser mejor cada día.",
+  "Quiero pasar contigo el resto de nuestra existencia: celebrar muchas navidades, cumplir sueños, abrazarte en los días difíciles y seguir eligiéndote, una y otra vez.",
+  "Gracias por existir y por coincidir conmigo."
+];
+const FIRMA = "Con todo mi amor, siempre";
+/* texto = pie de foto; reverso = mensaje escrito detrás */
+const FOTOS = [
+  { archivo: "video1.mp4", texto: "Nuestra primera cita", reverso: "Ese día empezó mi historia favorita." },
+  { archivo: "foto1.jpeg", texto: "Aquel viaje", reverso: "Contigo cualquier camino es bonito." },
+  { archivo: "foto3.jpeg", texto: "Tu sonrisa", reverso: "Mi parte favorita de cada día." },
+  { archivo: "foto2.jpeg", texto: "Un día cualquiera, contigo", reverso: "Los días simples también son un regalo." }
+];
+/* correcta: 0 = primera opción, 1 = segunda, 2 = tercera.
+   Pon null si cualquier respuesta vale. */
+const PREGUNTAS = [
+  { pregunta: "¿Cuándo ha sido nuestro momento favorito?",
+    opciones: ["Nuestra primera cita", "El primer viaje juntos", "Nuestra primer noche de loquera"],
+    correcta: null, mensaje: "Contigo, cualquiera de esos es mi favorito." },
+  { pregunta: "¿Dónde fue nuestro primer beso?",
+    opciones: ["En el parque", "En el cine", "Frente a tu casa"],
+    correcta: 2, mensaje: "¡Sí! Nunca lo voy a olvidar." },
+  { pregunta: "¿Qué es lo que más me gusta de ti?",
+    opciones: ["Tu risa", "Tus ojos", "Todo"],
+    correcta: 2, mensaje: "Exacto: todo." },
+  { pregunta: "¿Qué es lo que más admiro de ti?",
+    opciones: ["Tu fuerza", "Tu corazón", "Todo"],
+    correcta: 2, mensaje: "Todo, sin dudarlo." },
+  { pregunta: "¿Cuál es mi lugar favorito?",
+    opciones: ["La playa", "Donde estés tú", "Mi casa"],
+    correcta: 1, mensaje: "Mi lugar es contigo." },
+  { pregunta: "¿En qué pienso al despertar?",
+    opciones: ["En ti", "En el trabajo", "En el desayuno"],
+    correcta: 0, mensaje: "Siempre en ti." },
+  { pregunta: "¿Qué es lo que más extraño cuando no estás?",
+    opciones: ["Tu voz", "Tus abrazos", "Todo de ti"],
+    correcta: 2, mensaje: "Cada pequeño detalle." },
+  { pregunta: "¿Con quién quiero seguir creando recuerdos?",
+    opciones: ["Con mis amigos", "Contigo", "Con mi perro"],
+    correcta: 1, mensaje: "Contigo, hoy y siempre." }
+];
+const FINAL = "Gracias por cada recuerdo. Te amo con mi vida.";
+/* =========================================== */
+
+const $ = id => document.getElementById(id);
+$("titulo").textContent = TITULO;
+$("mensaje").textContent = MENSAJE;
+
+FOTOS.forEach((f, i) => {
+  const crear = (clase, padre, etiqueta = "span") => {
+    const el = document.createElement(etiqueta);
+    el.className = clase;
+    padre.append(el);
+    return el;
+  };
+  const fig = crear("", $("album"), "figure");
+  const boton = crear("regalo", fig, "button");
+  const giro = crear("giro", boton);
+  const frente = crear("cara", giro);
+  const caja = crear("foto", frente);
+  const esVideo = /\.(mp4|webm|mov)$/i.test(f.archivo);
+  const medio = document.createElement(esVideo ? "video" : "img");
+  if (esVideo) {
+    medio.muted = medio.loop = medio.playsInline = true;
+    medio.preload = "metadata";
+  } else {
+    medio.alt = f.texto;
+  }
+  medio.onerror = () => caja.textContent = "Aquí va " + f.archivo;
+  medio.src = f.archivo + (esVideo ? "#t=0.1" : "");
+  caja.append(medio);
+  crear("pie", frente).textContent = f.texto;
+  crear("cara dorso", giro).textContent = f.reverso;
+  crear("envoltura", boton);
+  boton.setAttribute("aria-label", "Abrir regalo " + (i + 1));
+  boton.onclick = () => {
+    if (!boton.classList.contains("abierta")) boton.classList.add("abierta");
+    else boton.classList.toggle("volteada");
+    if (esVideo) boton.classList.contains("volteada") ? medio.pause() : medio.play().catch(() => {});
+    boton.setAttribute("aria-label", boton.classList.contains("volteada") ? f.reverso : f.texto);
+  };
+});
+
+CARTA.concat(FIRMA).forEach((linea, i) => {
+  const p = document.createElement("p");
+  p.textContent = linea;
+  if (i === CARTA.length) p.className = "firma";
+  $("texto").append(p);
+});
+
+const COLORES = ["#ff8fbc", "#ffe08a", "#ffffff", "#ff5d73"];
+const luces = [[70,308],[125,318],[185,317],[232,306],[190,272],[115,262],[90,222],[150,228],[208,218],[170,185],[120,150],[175,142],[148,105]]
+  .map(([x, y], i) => {
+    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    c.setAttribute("cx", x);
+    c.setAttribute("cy", y);
+    c.setAttribute("r", 9);
+    c.setAttribute("class", "luz");
+    c.style.setProperty("--c", COLORES[i % COLORES.length]);
+    $("luces").append(c);
+    return c;
+  });
+
+const CANCION = "spotify:track:4FqfHVML025cwjfhAOFbfa";
+let control = null;
+window.onSpotifyIframeApiReady = API => {
+  API.createController($("reproductor"), { uri: CANCION, width: "100%", height: 80 }, c => control = c);
+};
+let toques = 0;
+$("arbol").onclick = () => {
+  if (toques === 0) {
+    $("spotify").classList.add("visible");
+    if (control) control.play();
+  }
+  if (toques < luces.length) {
+    luces[toques++].classList.add("on");
+    $("guia").textContent = toques < luces.length ? "Sigue tocando…" : "Un toque más para la estrella";
+    return;
+  }
+  $("estrella").classList.add("on");
+  document.querySelector("#arbol svg").classList.add("brilla");
+  $("arbol").disabled = true;
+  $("guia").textContent = "¡Feliz Navidad!";
+  setTimeout(() => {
+    $("contenido").hidden = false;
+    $("contenido").scrollIntoView({ behavior: "smooth" });
+  }, 2200);
+};
+
+for (let i = 0; i < 25; i++) {
+  const copo = document.createElement("span");
+  copo.className = "nieve";
+  copo.textContent = "❄";
+  copo.setAttribute("aria-hidden", "true");
+  copo.style.cssText = `left:${Math.random() * 95}%;font-size:${.6 + Math.random()}rem;animation-duration:${8 + Math.random() * 10}s;animation-delay:-${Math.random() * 18}s`;
+  document.body.append(copo);
+}
+
+let n = 0;
+function mostrar() {
+  const p = PREGUNTAS[n];
+  $("pregunta").textContent = p.pregunta;
+  $("respuesta").textContent = "";
+  $("siguiente").hidden = true;
+  $("opciones").replaceChildren(...p.opciones.map((texto, i) => {
+    const b = document.createElement("button");
+    b.textContent = texto;
+    b.onclick = () => {
+      if (p.correcta !== null && i !== p.correcta) {
+        b.className = "mal";
+        $("respuesta").textContent = "Casi… inténtalo otra vez.";
+        return;
+      }
+      b.className = "bien";
+      $("opciones").querySelectorAll("button").forEach(x => x.disabled = true);
+      $("respuesta").textContent = p.mensaje;
+      $("siguiente").hidden = false;
+      $("siguiente").textContent = n < PREGUNTAS.length - 1 ? "Siguiente pregunta" : "Ver mi mensaje";
+    };
+    return b;
+  }));
+}
+$("siguiente").onclick = () => {
+  if (++n < PREGUNTAS.length) return mostrar();
+  $("pregunta").textContent = FINAL;
+  $("opciones").replaceChildren();
+  $("respuesta").textContent = "";
+  $("siguiente").hidden = true;
+};
+mostrar();
+
+const observador = new IntersectionObserver(entradas => {
+  entradas.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("visto");
+    observador.unobserve(e.target);
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll("#contenido h2, #contenido figure, #texto p, #juego").forEach(el => {
+  el.classList.add("revelar");
+  observador.observe(el);
+});
+</script>
+</body>
+</html>
