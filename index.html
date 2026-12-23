@@ -83,8 +83,6 @@ body{padding-bottom:110px;background:radial-gradient(#b8924a55 1.5px,transparent
 body::before{content:"";position:fixed;inset:8px;border:2px solid #b8924a;outline:1px solid #b8924a88;outline-offset:-7px;border-radius:6px;pointer-events:none;z-index:4}
 header::before{content:"🎀";font-size:3rem;line-height:1}
 #carta,#juego{border:1px solid #b8924a;background:#fffaf5ee;box-shadow:0 18px 45px #7a3a4a22}
-#spotify{position:fixed;left:50%;bottom:14px;width:min(92vw,420px);height:80px;transform:translate(-50%,150%);transition:transform .6s;z-index:5}
-#spotify.visible{transform:translate(-50%,0)}
 
 /* Celular y animaciones al deslizar */
 html{-webkit-text-size-adjust:100%;overflow-x:hidden}
@@ -95,7 +93,6 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-hei
 header{padding-top:1.5rem;padding-bottom:1.5rem}
 header p{margin:.4rem 0}
 header h1::after{margin:0}
-#spotify{bottom:calc(14px + env(safe-area-inset-bottom,0px))}
 @media(max-width:600px){
   section,header{padding-left:1.5rem;padding-right:1.5rem}
   .album{grid-template-columns:minmax(0,320px);justify-content:center}
@@ -108,6 +105,24 @@ figure.revelar:nth-child(odd){translate:-40px 30px}
 figure.revelar:nth-child(even){translate:40px 30px}
 figure.revelar.visto{translate:0 0}
 @media(prefers-reduced-motion:reduce){.revelar{opacity:1;translate:none;scale:1;transition:none}figure.revelar:nth-child(n){translate:none}}
+
+/* Nieve sutil y música */
+.nieve{opacity:.45;text-shadow:0 0 3px #e58caf66}
+@media(max-width:600px){.nieve{opacity:.35;scale:.8}}
+#spotify{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(92vw,420px);height:80px;transform:translate(-50%,150%);transition:transform .6s;z-index:5}
+#spotify.visible{transform:translate(-50%,0)}
+/* Contador, razones y premio */
+#numero{display:block;font:500 clamp(4rem,22vw,7rem)/1.1 'Playfair Display',Georgia,serif;color:var(--rosa-fuerte)}
+.lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.8rem;margin-top:1.5rem}
+.lista button{min-height:110px;border-radius:16px;padding:.8rem;background:#fffaf5;border:1px solid #b8924a}
+.lista button.vista{background:var(--rosa)}
+#premio{margin-top:1.5rem;padding:1.8rem 1.2rem;border-radius:18px;background:linear-gradient(135deg,#7d1f49,#b83b6c);color:#fff8ee;border:3px solid #e3b96a;animation:aparece .9s}
+#premio h3{font:500 2rem/1.2 'Playfair Display',Georgia,serif;margin:.3rem 0}
+#premio p{margin:.3rem 0}
+#premio .corte{border-top:2px dashed #e3b96a;margin-top:1rem;padding-top:1rem}
+@keyframes aparece{from{opacity:0;transform:scale(.6) rotate(-6deg)}}
+@media(prefers-reduced-motion:reduce){#premio{animation:none}}
+#cierre{padding-bottom:5rem}
 </style>
 </head>
 <body>
@@ -136,18 +151,39 @@ figure.revelar.visto{translate:0 0}
     <h2>Para ti</h2>
     <div id="texto"></div>
   </section>
+  <section id="dias">
+    <h2>Días juntos</h2>
+    <span id="numero"></span>
+    <p id="desde"></p>
+  </section>
+  <section>
+    <h2>Razones por las que te amo</h2>
+    <p>Toca cada tarjeta</p>
+    <div class="lista" id="razones"></div>
+  </section>
   <section id="juego">
     <h2>¿Cuánto recuerdas de nosotros?</h2>
     <p id="pregunta"></p>
     <div id="opciones"></div>
     <p id="respuesta" role="status"></p>
     <button id="siguiente" hidden>Siguiente pregunta</button>
+    <div id="premio" hidden>
+      <p>🎟️ Ganaste un premio 🎟️</p>
+      <h3>2 boletos para Luis Miguel</h3>
+      <p>Para cantar juntos «Por debajo de la mesa»</p>
+      <p class="corte" id="boleto"></p>
+    </div>
+  </section>
+  <section id="cierre" hidden>
+    <h2>Lo mejor está por venir</h2>
+    <p>Esta página termina aquí, pero nuestra historia no. Quiero seguir llenándola de recuerdos contigo.</p>
+    <p>Feliz Navidad, mi amor. Te amo.</p>
+    <button id="inicio">Volver al inicio</button>
   </section>
 </main>
 
 <div id="spotify"><div id="reproductor"></div></div>
 <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
-
 <script>
 /* ========== EDITA SOLO ESTA PARTE ========== */
 const TITULO = "Feliz Navidad, mi amor";
@@ -162,6 +198,17 @@ const CARTA = [
   "Gracias por existir y por coincidir conmigo."
 ];
 const FIRMA = "Con todo mi amor, siempre";
+/* El día que empezó su historia: "año-mes-día" */
+const FECHA_INICIO = "2025-01-30";
+const RAZONES = [
+  "Tu forma de mirarme",
+  "Cómo me haces reír",
+  "Tu corazón tan bonito",
+  "La paz que me das",
+  "Tu manera de luchar por tus sueños",
+  "Porque eres tú"
+];
+const BOLETO = "5 de junio de 2027 · Estadio GNP Seguros, CDMX";
 /* texto = pie de foto; reverso = mensaje escrito detrás */
 const FOTOS = [
   { archivo: "video1.mp4", texto: "Nuestra primera cita", reverso: "Ese día empezó mi historia favorita." },
@@ -246,6 +293,23 @@ CARTA.concat(FIRMA).forEach((linea, i) => {
   $("texto").append(p);
 });
 
+const [anio, mes, dia] = FECHA_INICIO.split("-").map(Number);
+const hoy = new Date();
+const juntos = Math.max(0, Math.round((Date.UTC(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()) - Date.UTC(anio, mes - 1, dia)) / 86400000));
+$("numero").textContent = juntos.toLocaleString("es-MX");
+$("desde").textContent = "Desde el " + new Date(anio, mes - 1, dia).toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric" }) + ", y contando.";
+$("boleto").textContent = BOLETO;
+
+RAZONES.forEach((razon, i) => {
+  const b = document.createElement("button");
+  b.textContent = "♡ " + (i + 1);
+  b.onclick = () => {
+    b.textContent = razon;
+    b.classList.add("vista");
+  };
+  $("razones").append(b);
+});
+
 const COLORES = ["#ff8fbc", "#ffe08a", "#ffffff", "#ff5d73"];
 const luces = [[70,308],[125,318],[185,317],[232,306],[190,272],[115,262],[90,222],[150,228],[208,218],[170,185],[120,150],[175,142],[148,105]]
   .map(([x, y], i) => {
@@ -324,8 +388,13 @@ $("siguiente").onclick = () => {
   $("opciones").replaceChildren();
   $("respuesta").textContent = "";
   $("siguiente").hidden = true;
+  $("premio").hidden = false;
+  $("cierre").hidden = false;
+  $("premio").scrollIntoView({ behavior: "smooth", block: "center" });
 };
 mostrar();
+
+$("inicio").onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
 const observador = new IntersectionObserver(entradas => {
   entradas.forEach(e => {
@@ -334,7 +403,7 @@ const observador = new IntersectionObserver(entradas => {
     observador.unobserve(e.target);
   });
 }, { threshold: 0.15 });
-document.querySelectorAll("#contenido h2, #contenido figure, #texto p, #juego").forEach(el => {
+document.querySelectorAll("#contenido h2, #contenido figure, #texto p, #dias, #razones, #juego, #cierre").forEach(el => {
   el.classList.add("revelar");
   observador.observe(el);
 });
